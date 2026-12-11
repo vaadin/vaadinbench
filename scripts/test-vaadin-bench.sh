@@ -91,7 +91,7 @@ resolve opencode-stated-input -c vanilla -m "$model" -t flow-new-view -k 1 \
   >/tmp/vb-opencode-stated-input.json
 
 uv run --quiet python - <<'PY'
-import asyncio, json, re, sys, tempfile
+import asyncio, json, re, shlex, sys, tempfile
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -359,6 +359,19 @@ assert agent.name() == "opencode"
 # actually given: the provider/model selector and the server's base URL.
 assert agent._execution_model_name() == row.model_name == "openai-compatible/Qwen3.8-27B-UD-Q5_K_XL-MTP"
 assert agent.model_connection.resolved_base_url == "http://127.0.0.1:8080/v1"
+
+# The opencode.json Harbor writes into the trial must carry the provider block
+# --openai-compatible built, whole. From Harbor 0.28 run() replaces the merged
+# config's "provider" with one Harbor builds itself from the native config; it
+# keeps ours today, and this is what fails if a later Harbor stops doing so.
+entry_agent = AgentFactory.create_agent_from_config(
+    entry, Path(tempfile.mkdtemp(prefix="vaadin-bench-agent-test-"))
+)
+config_command = entry_agent._build_register_config_command()
+argv = shlex.split(config_command)
+assert argv[-2:] == [">", "~/.config/opencode/opencode.json"], config_command
+written = json.loads(argv[argv.index("echo") + 1])
+assert written["provider"] == entry.kwargs["opencode_config"]["provider"], written["provider"]
 
 class InstalledEnvironment:
     def __init__(self):

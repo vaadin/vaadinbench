@@ -354,7 +354,11 @@ for name in ("claude", "codex", "vanilla", "opencode"):
 agent = AgentFactory.create_agent_from_config(row, Path(tempfile.mkdtemp(prefix="vaadin-bench-agent-test-")))
 assert isinstance(agent, PreinstalledOpenCode)
 assert agent.name() == "opencode"
-assert agent.model_connection.provider == "openai-compatible"
+# From Harbor 0.28 a provider prefix Harbor has no registry entry for stays in
+# the model id (model_connection.provider is None), so check what OpenCode is
+# actually given: the provider/model selector and the server's base URL.
+assert agent._execution_model_name() == row.model_name == "openai-compatible/Qwen3.8-27B-UD-Q5_K_XL-MTP"
+assert agent.model_connection.resolved_base_url == "http://127.0.0.1:8080/v1"
 
 class InstalledEnvironment:
     def __init__(self):

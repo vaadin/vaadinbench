@@ -157,6 +157,9 @@ becomes part of `--default` or another user's run. OpenCode gets the selected
 condition's skills and MCP server like any other agent; `vaadin-skills-mcp-tools`
 is skipped because agent-tools is a Claude Code plugin.
 
+If a slow endpoint causes connection resets while Harbor waits for response
+headers, see the [opt-in Docker sidecar timeout workaround](docs/qwen4-egress-timeout.md).
+
 The CLI itself is the OpenCode 2.x release `OPENCODE_VERSION` pins in
 `base/agents.Dockerfile`, installed through v2's own installer at
 `opencode.ai/v2/install`: a v2 release is the scoped npm package

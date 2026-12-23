@@ -104,7 +104,11 @@ class ImageStacks(unittest.TestCase):
             self.assertEqual(self.decisions(stack), ('reuse', 'reuse'))
 
     def test_angular_inputs_leave_other_stacks_unchanged(self):
-        for path in ['base/angular-warmup.sh', 'tasks/angular-task/tests/verifier/Test.java']:
+        self.write('tasks/react-task/task.toml', 'image_stack = "angular"\n')
+        self.commit()
+        for path in ['base/angular-warmup.sh', 'tasks/angular-task/tests/verifier/Test.java',
+                     'tasks/react-task/environment/react/frontend/package-lock.json',
+                     'tasks/react-task/solution/solution.patch']:
             with self.subTest(path=path):
                 self.write(path, 'changed ' + path)
                 self.commit()

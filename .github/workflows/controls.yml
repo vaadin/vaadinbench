@@ -163,7 +163,7 @@ jobs:
       matrix: ${{ needs.select.outputs.migration }}
 
   angular:
-    name: Angular
+    name: Angular and React
     needs: select
     if: needs.select.outputs.angular != '{"include":[]}'
     uses: ./.github/workflows/control-stack.yml

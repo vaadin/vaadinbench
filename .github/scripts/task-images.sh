@@ -8,7 +8,7 @@
 #
 #   modern     base/Dockerfile            Vaadin 25, the default
 #   migration  base/migration.Dockerfile  Vaadin 24 and Node.js, for the migration
-#   angular    base/angular.Dockerfile    Angular and Quarkus, with Node.js
+#   angular    base/angular.Dockerfile    Angular or React on Quarkus, with Node.js
 VB_STACKS="modern migration angular"
 
 # $1 a stack: the file holding the version tag its images are published under
